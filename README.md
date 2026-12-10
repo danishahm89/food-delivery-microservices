@@ -4,7 +4,7 @@ A practice project that models a small food-delivery backend as a set of Spring 
 
 ## Architecture
 
-§§§
+```
                  +--------------------------+
                  |  servicediscovery :8761  |   Eureka server
                  +------------▲-------------+
@@ -16,7 +16,7 @@ A practice project that models a small food-delivery backend as a set of Spring 
 |   :9091    |◄─|     :9093     |  |    :9092     |◄─|    :9096     |
 |  H2 (JPA)  |  |   H2 (JPA)    |  |   H2 (JPA)   |  |   MongoDB    |
 +------------+  +---------------+  +--------------+  +--------------+
-§§§
+```
 
 | Service | Port | Eureka name | Data store | Responsibility |
 |---|---|---|---|---|
@@ -42,13 +42,13 @@ Requirements: JDK 17+, Maven, and a local MongoDB on `localhost:27017` (only for
 
 Start the services in this order, each from its own folder:
 
-§§§bash
+```bash
 cd servicediscovery && mvn spring-boot:run   # http://localhost:8761
 cd restaurant       && mvn spring-boot:run
 cd userinfo         && mvn spring-boot:run
 cd foodcatalogue    && mvn spring-boot:run
 cd order            && mvn spring-boot:run
-§§§
+```
 
 ## Sample endpoints
 
