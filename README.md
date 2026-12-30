@@ -2,6 +2,8 @@
 
 A practice project that models a small food-delivery backend as a set of Spring Boot microservices registered with a Eureka service registry. I built it to practise service discovery, inter-service communication and per-service data stores. It is a learning/showcase project, not a production system.
 
+![CI](https://github.com/danishahm89/food-delivery-microservices/actions/workflows/ci.yml/badge.svg)
+
 ## Architecture
 
 ```
@@ -62,6 +64,30 @@ cd order            && mvn spring-boot:run
 | PUT | `http://localhost:9093/foodCatalogue/updateFoodItem/{id}` | Update a food item |
 | GET | `http://localhost:9093/foodCatalogue/fetchRestaurantAndFoodItemsById/{restaurantId}` | Restaurant + its food items |
 | POST | `http://localhost:9096/orders/createOrder` | Place an order |
+
+## Observability
+
+Every service exposes Spring Boot Actuator endpoints, including Prometheus-formatted metrics:
+
+| Endpoint | Purpose |
+|---|---|
+| `/actuator/health` | Liveness/readiness, with full details |
+| `/actuator/info` | Build/app info |
+| `/actuator/prometheus` | Metrics in Prometheus exposition format |
+
+A ready-to-run Prometheus + Grafana stack is included (`docker-compose.yml`, scrape config in `observability/prometheus.yml`), which scrapes each service's `/actuator/prometheus` endpoint on the host machine:
+
+```bash
+docker compose up -d
+# Prometheus: http://localhost:9090
+# Grafana:    http://localhost:3000 (default admin/admin)
+```
+
+Start the services locally first (see "Running locally" above) so Prometheus has something to scrape.
+
+## CI
+
+Every push to `main` runs `.github/workflows/ci.yml`, which builds and tests each service on JDK 17 with Maven.
 
 ## Notes
 
